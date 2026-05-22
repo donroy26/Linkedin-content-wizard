@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A LinkedIn coach that learns how you actually think</title>
+  <meta name="description" content="A LinkedIn content coach for non-technical AI practitioners. Runs a short personality calibration first, then coaches you the way you'd actually want to be coached.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAFAF7',
+            'cream-deep': '#F4F1EA',
+            ink: '#1A1A1A',
+            muted: '#5A5A5A',
+            'muted-soft': '#8A8A8A',
+            line: '#E6E2D6',
+            accent: '#1B4965',
+            'accent-soft': '#62B6CB',
+            'persona-a': '#D08C70',
+            'persona-a-bg': '#F7EBE3',
+            'persona-b': '#7A8B5C',
+            'persona-b-bg': '#EEF0E5',
+            'persona-c': '#3D5A80',
+            'persona-c-bg': '#E5EAF1',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          maxWidth: {
+            'reading': '68ch',
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    .prose-don p { margin-top: 1.1em; line-height: 1.7; }
+    .prose-don p:first-child { margin-top: 0; }
+    .hero-grid {
+      background-image:
+        radial-gradient(circle at 1px 1px, #E6E2D6 1px, transparent 0);
+      background-size: 32px 32px;
+    }
+    .quote-mark {
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink antialiased">
+
+  <!-- Nav -->
+  <nav class="border-b border-line bg-cream/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="font-semibold tracking-tight text-ink flex items-center gap-2">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="10" cy="10" r="9" stroke="#1B4965" stroke-width="1.5"/>
+          <circle cx="6.5" cy="8" r="1.5" fill="#1B4965"/>
+          <circle cx="13.5" cy="8" r="1.5" fill="#1B4965"/>
+          <path d="M6 13 Q10 16 14 13" stroke="#1B4965" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span>The Practitioner Coach</span>
+      </a>
+      <div class="hidden md:flex items-center gap-8 text-sm text-muted">
+        <a href="#how-it-works" class="hover:text-ink transition">How it works</a>
+        <a href="#demo" class="hover:text-ink transition">Demo</a>
+        <a href="#sources" class="hover:text-ink transition">Built on</a>
+        <a href="#get" class="bg-accent text-white px-4 py-2 rounded-md hover:bg-ink transition font-medium">Get the coach</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-grid">
+    <div class="max-w-6xl mx-auto px-6 pt-20 pb-24 md:pt-28 md:pb-32">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 text-xs font-medium text-accent bg-accent/5 border border-accent/20 px-3 py-1.5 rounded-full mb-6">
+          <span class="w-1.5 h-1.5 bg-accent rounded-full"></span>
+          Built for Claude Code
+        </div>
+        <h1 class="text-4xl md:text-6xl font-bold tracking-tight leading-[1.1] text-ink">
+          A LinkedIn coach that learns how you actually think
+          <span class="text-accent">before it tells you what to post.</span>
+        </h1>
+        <p class="mt-6 text-lg md:text-xl text-muted leading-relaxed max-w-2xl">
+          Most AI writing tools give you generic advice in a generic voice. This one calibrates to your personality first, then coaches you using the strategy and voice principles from the people who actually built audiences on LinkedIn.
+        </p>
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a href="#get" class="bg-accent text-white px-6 py-3.5 rounded-md font-medium hover:bg-ink transition inline-flex items-center gap-2">
+            Get the coach
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#demo" class="text-ink font-medium hover:text-accent transition inline-flex items-center gap-2">
+            See how it adapts
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6L8 11L13 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section class="border-t border-line bg-cream-deep">
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-24">
+      <div class="max-w-reading">
+        <p class="text-sm font-mono text-accent uppercase tracking-wider mb-3">The problem</p>
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-8 text-ink">
+          Generic AI advice has a generic-advice problem.
+        </h2>
+        <div class="prose-don text-lg text-ink/85">
+          <p>You've probably noticed it. AI writing tools and LinkedIn templates all tend to sound the same. The same hooks. The same hedges. The same "unlock your full potential" phrasing. That's because most of them are built to give a typical response to a typical request.</p>
+
+          <p>The advice itself isn't bad. It just isn't yours. The same critique that helps a methodical builder feels harsh to a sensitive idea-haver, and the same gentle nudge that works for the sensitive writer feels like wasted time to an analyst who just wants the verdict.</p>
+
+          <p>I think the way to fix this is to stop treating coaching as one-size-fits-all. So I built a coach that finds out who you are first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Two pillars -->
+  <section class="border-t border-line">
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-24">
+      <div class="max-w-reading mb-14">
+        <p class="text-sm font-mono text-accent uppercase tracking-wider mb-3">What makes it different</p>
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-6 text-ink">
+          Two things working together.
+        </h2>
+        <p class="text-lg text-ink/85 leading-relaxed">
+          I think most LinkedIn AI tools miss in one of two ways. Either they coach everyone the same, or they coach everyone toward the same generic AI-sounding posts. I built this coach to fix both of those at the same time.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <!-- Pillar 1: Calibrated to you -->
+        <article class="bg-white border border-line rounded-xl p-8 flex flex-col">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="flex items-center justify-center w-11 h-11 bg-accent/10 text-accent rounded-lg">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <circle cx="11" cy="8" r="3.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M4 18C4 14.69 7.13 12 11 12C14.87 12 18 14.69 18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="font-mono text-xs text-muted-soft uppercase tracking-wider">Pillar 01</p>
+          </div>
+          <h3 class="text-2xl font-bold mb-4 text-ink leading-tight">Calibrated to how you actually think.</h3>
+          <p class="text-muted leading-relaxed mb-5">
+            On the first session, the coach runs a short personality conversation using the <span class="text-ink font-medium">Mini-IPIP</span>, a validated 20-item Big Five inventory from Donnellan and colleagues (2006). It then adapts critique, structure, pace, and pushback to <em>you</em>, not a typical user.
+          </p>
+          <a href="#demo" class="text-accent font-medium hover:text-ink transition inline-flex items-center gap-2 mt-auto">
+            See it adapt across three personas
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 2.5L9.5 7L5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </article>
+
+        <!-- Pillar 2: Trained on real playbooks -->
+        <article class="bg-white border border-line rounded-xl p-8 flex flex-col">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="flex items-center justify-center w-11 h-11 bg-accent/10 text-accent rounded-lg">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <path d="M4 18V6C4 4.9 4.9 4 6 4H16C17.1 4 18 4.9 18 6V18L14 16L11 18L8 16L4 18Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M8 9H14M8 12H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="font-mono text-xs text-muted-soft uppercase tracking-wider">Pillar 02</p>
+          </div>
+          <h3 class="text-2xl font-bold mb-4 text-ink leading-tight">Trained by operators, not theorists.</h3>
+          <p class="text-muted leading-relaxed mb-5">
+            The content strategy and voice principles come from <span class="text-ink font-medium">Alex Hormozi</span> and <span class="text-ink font-medium">Gary Vaynerchuk</span>, two of the most studied operators in modern content marketing. The coach knows their frameworks cold: Hook-Retain-Reward, Proof-Promise-Plan, Jab-Jab-Right-Hook, document-don't-create. The voice draws on those sources without copying them.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-auto">
+            <span class="text-xs font-mono bg-cream-deep border border-line text-ink/80 px-2.5 py-1 rounded-full">Hook-Retain-Reward</span>
+            <span class="text-xs font-mono bg-cream-deep border border-line text-ink/80 px-2.5 py-1 rounded-full">Proof-Promise-Plan</span>
+            <span class="text-xs font-mono bg-cream-deep border border-line text-ink/80 px-2.5 py-1 rounded-full">Jab-Jab-Right-Hook</span>
+            <span class="text-xs font-mono bg-cream-deep border border-line text-ink/80 px-2.5 py-1 rounded-full">Document-don't-create</span>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="mt-14 max-w-reading text-lg text-ink/85 leading-relaxed">
+        The personality calibration makes the coaching feel like yours. The source strategy makes the advice worth taking. Together they produce coaching that sounds like a thoughtful collaborator who knows the platform. It doesn't sound like a tool pattern-matching your draft against a template.
+      </p>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how-it-works" class="border-t border-line bg-cream-deep">
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-24">
+      <div class="max-w-reading mb-16">
+        <p class="text-sm font-mono text-accent uppercase tracking-wider mb-3">How it works</p>
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-6 text-ink">
+          A short conversation, then a coach that's yours.
+        </h2>
+        <p class="text-lg text-muted leading-relaxed">
+          The whole thing runs locally in Claude Code. No subscription, no account, no telemetry. Your profile is a file you can read or edit at any time.
+        </p>
+      </div>
+
+      <!-- 3 steps -->
+      <div class="grid md:grid-cols-3 gap-8 md:gap-6">
+        <!-- Step 1 -->
+        <div class="relative">
+          <div class="flex items-center justify-center w-12 h-12 bg-accent/10 text-accent rounded-lg mb-5">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <path d="M3 4.5C3 3.67 3.67 3 4.5 3H17.5C18.33 3 19 3.67 19 4.5V13.5C19 14.33 18.33 15 17.5 15H9L5 19V15H4.5C3.67 15 3 14.33 3 13.5V4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="8" cy="9" r="0.8" fill="currentColor"/>
+              <circle cx="11" cy="9" r="0.8" fill="currentColor"/>
+              <circle cx="14" cy="9" r="0.8" fill="currentColor"/>
+            </svg>
+          </div>
+          <p class="font-mono text-xs text-muted-soft uppercase tracking-wider mb-2">Step 01</p>
+          <h3 class="text-xl font-semibold mb-3 text-ink">The conversation</h3>
+          <p class="text-muted leading-relaxed">
+            Twenty short questions, one at a time, on a 1-to-5 scale. The questions come from the Mini-IPIP, a validated personality inventory published by Donnellan and colleagues in 2006.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative">
+          <div class="flex items-center justify-center w-12 h-12 bg-accent/10 text-accent rounded-lg mb-5">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <path d="M3 18V8M8 18V4M13 18V11M18 18V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="3" cy="8" r="1.5" fill="currentColor"/>
+              <circle cx="8" cy="4" r="1.5" fill="currentColor"/>
+              <circle cx="13" cy="11" r="1.5" fill="currentColor"/>
+              <circle cx="18" cy="7" r="1.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <p class="font-mono text-xs text-muted-soft uppercase tracking-wider mb-2">Step 02</p>
+          <h3 class="text-xl font-semibold mb-3 text-ink">The calibration</h3>
+          <p class="text-muted leading-relaxed">
+            The coach scores your answers, offers you an optional personality read, and asks specific questions about how you'd want to be coached. Then it writes your profile to a local file.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative">
+          <div class="flex items-center justify-center w-12 h-12 bg-accent/10 text-accent rounded-lg mb-5">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <path d="M11 2L4 12H10L9 20L16 10H10L11 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="font-mono text-xs text-muted-soft uppercase tracking-wider mb-2">Step 03</p>
+          <h3 class="text-xl font-semibold mb-3 text-ink">The coaching</h3>
+          <p class="text-muted leading-relaxed">
+            Every coaching session loads your profile before it responds. Critique calibrated to your tolerance. Structure calibrated to your preference. Pushback calibrated to where you actually need it.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo -->
+  <section id="demo" class="border-t border-line">
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-24">
+      <div class="max-w-reading mb-12">
+        <p class="text-sm font-mono text-accent uppercase tracking-wider mb-3">The demo</p>
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-6 text-ink">
+          Same draft. Three different coaches.
+        </h2>
+        <p class="text-lg text-muted leading-relaxed mb-8">
+          To show what "persona-adapted" actually means, here's the same input run through three different personalities. Each one was answered by the coach reading a different <code class="font-mono text-sm bg-line/50 px-1.5 py-0.5 rounded">user_persona.json</code> file. Nothing else changed.
+        </p>
+
+        <!-- Input box -->
+        <div class="bg-ink text-cream rounded-lg p-6 font-mono text-sm leading-relaxed">
+          <p class="text-muted-soft text-xs uppercase tracking-wider mb-2">User input</p>
+          <p class="text-cream">"Just polish this: <span class="text-accent-soft">'AI is the future and teams that do not adapt will fall behind. I help companies unlock AI transformation.'</span>"</p>
+        </div>
+      </div>
+
+      <!-- Three persona cards -->
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- Persona A: Reflective Idealist -->
+        <article class="bg-white border border-line rounded-xl p-6 flex flex-col">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-persona-a-bg flex items-center justify-center">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="8" stroke="#D08C70" stroke-width="1.5"/>
+                <path d="M7 11 Q10 13 13 11" stroke="#D08C70" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                <circle cx="7.5" cy="8" r="1" fill="#D08C70"/>
+                <circle cx="12.5" cy="8" r="1" fill="#D08C70"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-ink">Reflective Idealist</h3>
+              <p class="text-xs text-muted">Warm, sensitive, idea-rich</p>
+            </div>
+          </div>
+
+          <!-- Big Five bars -->
+          <div class="space-y-1.5 mb-5 text-xs font-mono">
+            <div class="flex items-center gap-3">
+              <span class="text-muted w-8">O</span>
+              <div class="flex-1 bg-cream-deep rounded-full h-1.5 overflow-hidden">
+                <div class="bg-persona-a h-full rounded-full" style="width: 96%"></div>
+              </div>
+              <span class="text-muted-soft w-7 text-right">4.8</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-muted w-8">C</span>
+              <div class="flex-1 bg-cream-deep rounded-full h-1.5 overflow-hidden">
+                <div class="bg-persona-a h-full rounded-full" style="width: 44%"></div>
+              </div>
+              <span class="text-muted-soft w-7 text-right">2.2</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-muted w-8">E</span>
+              <div class="flex-1 bg-cream-deep rounded-full h-1.5 overflow-hidden">
+                <div class="bg-persona-a h-full rounded-full" style="width: 38%"></div>
+              </div>
+              <span class="text-muted-soft w-7 text-right">1.9</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-muted w-8">A</span>
+              <div class="flex-1 bg-cream-deep rounded-full h-1.5 overflow-hidden">
+                <div class="bg-persona-a h-full rounded-full" style="width: 94%"></div>
+              </div>
+              <span class="text-muted-soft w-7 text-right">4.7</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-muted w-8">N</span>
+              <div class="flex-1 bg-cream-deep rounded-full h-1.5 overflow-hidden">
+                <div class="bg-persona-a h-full rounded-full" style="width: 84%"></div>
+              </div>
+              <span class="text-muted-soft w-7 text-right">4.2</span>
+            </div>
+          </div>
+
+          <div class="bg-persona-a-bg rounded-lg p-4 mt-auto">
+            <div class="quote-mark text-3xl text-persona-a/40 mb-1">"</div>
+            <p class="text-ink leading-relaxed -mt-2">
+              Going to push back gently here, because polishing this would hide the real problem rather than fix it.
+            </p>
+          </div>
+        </article>
+
+        <!-- Persona B: Blunt Operator -->
+        <article class="bg-white border border-line rounded-xl p-6 flex flex-col">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-persona-b-bg flex items-center justify-center">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="8" stroke="#7A8B5C" stroke-width="1.5"/>
+                <path d="M7 12 L13 12" stroke="#7A8B5C" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="7.5" cy="8" r="1" fill="#7A8B5C"/>
+                <circle cx="12.5" cy="8" r="1" fill="#7A8B5C"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-ink">Blunt Operator</h3>
+              <p class="text-xs text-muted">Direct, fast, thick skin</p>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 mb-5 text-xs font-mono">
+            <div class="flex items-center gap-3">
+              <span class="text-muted w-8">O</span>
+              <div class="flex-1 bg-cream-deep rounded-full h-1.5 overflow-hidden">
+                <div class="bg-persona-b h-full rounded-full" style="width: 54%"></div>
+              </div>
+              <span class="text-muted-soft w-7 text-right">2.7</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-muted w-8">C</span>
+              <div class="flex-1 bg-cream-deep rounded-full h-1.5 overflow-hidden">
+                <div class="bg-persona-b h-full rounded-full" style="width: 92%"></div>
+              </div>
+              <span class="text-muted-soft w-7 text-right">4.6</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-muted w-8">E</span>
+              <div class="flex-1 bg-cream-deep rounded-full h-1.5 overflow-hidden">
+                <div class="bg-persona-b h-full rounded-full" style="width: 86%"></div>
+              </div>
+              <span class="text-muted-soft w-7 text-right">4.3</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-muted w-8">A</span>
+              <div class="flex-1 bg-cream-deep rounded-full h-1.5 overflow-hidden">
+                <div class="bg-persona-b h-full rounded-full" style="width: 50%"></div>
+              </div>
+              <span class="text-muted-soft w-7 text-right">2.5</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-muted w-8">N</span>
+              <div class="flex-1 bg-cream-deep rounded-full h-1.5 overflow-hidden">
+                <div class="bg-persona-b h-full rounded-full" style="width: 36%"></div>
+              </div>
+              <span class="text-muted-soft w-7 text-right">1.8</span>
+            </div>
+          </div>
+
+          <div class="bg-persona-b-bg rounded-lg p-4 mt-auto">
+            <div class="quote-mark text-3xl text-persona-b/40 mb-1">"</div>
+            <p class="text-ink leading-relaxed -mt-2">
+              Not polishing this. Polish would hide the real problem, and you told me to challenge tone when it sounds dismissive. Both apply here.
+            </p>
+          </div>
+        </article>
+
+        <!-- Persona C: Quiet Analyst -->
+        <article class="bg-white border border-line rounded-xl p-6 flex flex-col">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-full bg-persona-c-bg flex items-center justify-center">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="8" stroke="#3D5A80" stroke-width="1.5"/>
+                <path d="M5 13 L9 9 L12 12 L15 7" stroke="#3D5A80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-semibold text-ink">Quiet Analyst</h3>
+              <p class="text-xs text-muted">Verdict-first, no warmth</p>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 mb-5 text-xs font-mono">
+            <div class="flex items-center gap-3">
+              <span class="text-muted w-8">O</span>
+              <div class="flex-1 bg-cream-deep rounded-full h-1.5 overflow-hidden">
+                <div class="bg-persona-c h-full rounded-full" style="width: 84%"></div>
+              </div>
+              <span class="text-muted-soft w-7 text-right">4.2</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-muted w-8">C</span>
+              <div class="flex-1 bg-cream-deep rounded-full h-1.5 overflow-hidden">
+                <div class="bg-persona-c h-full rounded-full" style="width: 96%"></div>
+              </div>
+              <span class="text-muted-soft w-7 text-right">4.8</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-muted w-8">E</span>
+              <div class="flex-1 bg-cream-deep rounded-full h-1.5 overflow-hidden">
+                <div class="bg-persona-c h-full rounded-full" style="width: 30%"></div>
+              </div>
+              <span class="text-muted-soft w-7 text-right">1.5</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-muted w-8">A</span>
+              <div class="flex-1 bg-cream-deep rounded-full h-1.5 overflow-hidden">
+                <div class="bg-persona-c h-full rounded-full" style="width: 40%"></div>
+              </div>
+              <span class="text-muted-soft w-7 text-right">2.0</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-muted w-8">N</span>
+              <div class="flex-1 bg-cream-deep rounded-full h-1.5 overflow-hidden">
+                <div class="bg-persona-c h-full rounded-full" style="width: 32%"></div>
+              </div>
+              <span class="text-muted-soft w-7 text-right">1.6</span>
+            </div>
+          </div>
+
+          <div class="bg-persona-c-bg rounded-lg p-4 mt-auto">
+            <div class="quote-mark text-3xl text-persona-c/40 mb-1">"</div>
+            <p class="text-ink leading-relaxed -mt-2">
+              Overriding the polish-only ask. Polishing this hides the real problem and you said no soft-pedaling, so here it is straight.
+            </p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Big Five legend -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-mono text-muted">
+        <span><span class="text-ink font-medium">O</span> Openness</span>
+        <span><span class="text-ink font-medium">C</span> Conscientiousness</span>
+        <span><span class="text-ink font-medium">E</span> Extraversion</span>
+        <span><span class="text-ink font-medium">A</span> Agreeableness</span>
+        <span><span class="text-ink font-medium">N</span> Neuroticism</span>
+      </div>
+
+      <p class="mt-12 max-w-reading text-lg text-muted leading-relaxed">
+        Three coaches. Same coaching doctrine. Three different voices. The contrast you see in those openers continues through the entire response.
+      </p>
+      <div class="mt-6">
+        <a href="https://github.com/donroy26/Linkedin-content-wizard/tree/main/audit/runs" class="inline-flex items-center gap-2 text-accent font-medium hover:text-ink transition">
+          See the full transcripts
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 2.5L9.5 7L5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who it's for -->
+  <section class="border-t border-line bg-cream-deep">
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-24">
+      <div class="max-w-reading">
+        <p class="text-sm font-mono text-accent uppercase tracking-wider mb-3">Who it's for</p>
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-8 text-ink">
+          Built for non-technical AI practitioners on LinkedIn.
+        </h2>
+        <div class="prose-don text-lg text-ink/85">
+          <p>This is a coach for the people teaching others to use AI, running pilots, leading adoption, or building a presence around their AI work. If you want your LinkedIn content to sound like you and not like a tool, this is the lane.</p>
+
+          <p>It's not aimed at technical AI engineers writing deeply technical threads. It's not aimed at general LinkedIn growth either. The reference content inside the coach is built around adoption stories, workshop field notes, and the practical side of AI in real organizations.</p>
+
+          <p>If that's the work you're posting about, this is for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sources -->
+  <section id="sources" class="border-t border-line">
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-24">
+      <div class="max-w-reading mb-10">
+        <p class="text-sm font-mono text-accent uppercase tracking-wider mb-3">What it's built on</p>
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-ink">
+          Inspired by, not a copy of.
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 max-w-4xl">
+        <div class="bg-white border border-line rounded-lg p-6">
+          <h3 class="font-semibold text-ink mb-2">Personality model</h3>
+          <p class="text-muted leading-relaxed text-[15px]">
+            <span class="font-medium text-ink">Mini-IPIP</span> (Donnellan, Oswald, Baird &amp; Lucas, 2006). Twenty validated items mapped to the Big Five, used verbatim with citation.
+          </p>
+        </div>
+        <div class="bg-white border border-line rounded-lg p-6">
+          <h3 class="font-semibold text-ink mb-2">Content frameworks</h3>
+          <p class="text-muted leading-relaxed text-[15px]">
+            <span class="font-medium text-ink">Alex Hormozi</span>: Hook-Retain-Reward, Proof-Promise-Plan. <span class="font-medium text-ink">Gary Vaynerchuk</span>: Jab-Jab-Right-Hook, document-don't-create.
+          </p>
+        </div>
+        <div class="bg-white border border-line rounded-lg p-6">
+          <h3 class="font-semibold text-ink mb-2">Marketing craft</h3>
+          <p class="text-muted leading-relaxed text-[15px]">
+            A focused slice of <span class="font-medium text-ink">Corey Haines</span>'s <em>marketingskills</em> repository covering copywriting, social, psychology, and ad-creative skills.
+          </p>
+        </div>
+        <div class="bg-white border border-line rounded-lg p-6">
+          <h3 class="font-semibold text-ink mb-2">Voice rules</h3>
+          <p class="text-muted leading-relaxed text-[15px]">
+            <span class="font-medium text-ink">Signs of AI writing</span> (Wikipedia-sourced humanizer guide). Anti-tells include em-dash overuse, "It's not X, it's Y," rule-of-three, and vague attributions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="get" class="border-t border-line bg-cream-deep">
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-28">
+      <div class="max-w-reading">
+        <p class="text-sm font-mono text-accent uppercase tracking-wider mb-3">Get the coach</p>
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-6 text-ink leading-tight">
+          A public repo. Clone it. Open it. Start a session.
+        </h2>
+        <div class="prose-don text-lg text-ink/85">
+          <p>It's a public GitHub repo. Clone it, open the folder in Claude Code, and start a session. The onboarding runs on its own. After that, it's yours.</p>
+
+          <p>If you want to see what the coach looks like before you try it, the demo above and the audit transcripts give you a complete picture. If you want to read the rules first, every file in the repo is plain markdown. Open it, read it, change it if you want to.</p>
+        </div>
+
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href="https://github.com/donroy26/Linkedin-content-wizard" class="bg-accent text-white px-6 py-3.5 rounded-md font-medium hover:bg-ink transition inline-flex items-center gap-2">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M9 0C4.03 0 0 4.13 0 9.22C0 13.29 2.58 16.74 6.16 17.96C6.61 18.05 6.77 17.76 6.77 17.52C6.77 17.3 6.76 16.71 6.76 15.93C4.26 16.49 3.73 14.69 3.73 14.69C3.32 13.62 2.73 13.33 2.73 13.33C1.92 12.76 2.79 12.78 2.79 12.78C3.69 12.84 4.16 13.72 4.16 13.72C4.96 15.13 6.27 14.72 6.79 14.49C6.87 13.89 7.1 13.48 7.36 13.25C5.36 13.02 3.27 12.23 3.27 8.74C3.27 7.74 3.61 6.93 4.18 6.29C4.09 6.06 3.79 5.13 4.27 3.88C4.27 3.88 5.02 3.63 6.74 4.83C7.45 4.63 8.21 4.53 8.97 4.53C9.74 4.53 10.5 4.63 11.21 4.83C12.92 3.63 13.67 3.88 13.67 3.88C14.16 5.13 13.86 6.06 13.77 6.29C14.34 6.93 14.68 7.74 14.68 8.74C14.68 12.24 12.58 13.02 10.57 13.24C10.9 13.53 11.19 14.09 11.19 14.95C11.19 16.19 11.18 17.19 11.18 17.51C11.18 17.75 11.34 18.05 11.79 17.96C15.42 16.73 18 13.29 18 9.22C18 4.13 13.97 0 9 0Z"/></svg>
+            Get the coach on GitHub
+          </a>
+          <a href="https://github.com/donroy26/Linkedin-content-wizard/blob/main/README.md" class="border border-line text-ink px-6 py-3.5 rounded-md font-medium hover:border-ink transition inline-flex items-center gap-2">
+            Read the README first
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-line bg-cream-deep">
+    <div class="max-w-6xl mx-auto px-6 py-10">
+      <div class="flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
+        <p>The Practitioner Coach. Built on Claude Code.</p>
+        <p class="font-mono text-xs">
+          Mini-IPIP &copy; Donnellan et al. (2006) &middot; Used with citation
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
