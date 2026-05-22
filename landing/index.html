@@ -76,6 +76,7 @@
       <div class="hidden md:flex items-center gap-8 text-sm text-muted">
         <a href="#how-it-works" class="hover:text-ink transition">How it works</a>
         <a href="#demo" class="hover:text-ink transition">Demo</a>
+        <a href="#try-it" class="hover:text-ink transition">Try it</a>
         <a href="#sources" class="hover:text-ink transition">Built on</a>
         <a href="#get" class="bg-accent text-white px-4 py-2 rounded-md hover:bg-ink transition font-medium">Get the coach</a>
       </div>
@@ -102,8 +103,8 @@
             Get the coach
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <a href="#demo" class="text-ink font-medium hover:text-accent transition inline-flex items-center gap-2">
-            See how it adapts
+          <a href="#try-it" class="text-ink font-medium hover:text-accent transition inline-flex items-center gap-2">
+            Try the assessment
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 6L8 11L13 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
@@ -497,6 +498,102 @@
     </div>
   </section>
 
+  <!-- Live Assessment Demo -->
+  <section id="try-it" class="border-t border-line bg-cream-deep">
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-24">
+
+      <div class="max-w-reading mb-12">
+        <p class="text-sm font-mono text-accent uppercase tracking-wider mb-3">Try it yourself</p>
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-6 text-ink">
+          Twenty questions. A coaching profile built around you.
+        </h2>
+        <p class="text-lg text-muted leading-relaxed">
+          Take the same Mini-IPIP assessment the coach runs on day one. See how your Big Five scores would shape the coaching you'd receive — before you clone the repo.
+        </p>
+      </div>
+
+      <div id="ast-wrap" class="max-w-2xl">
+
+        <!-- Intro state -->
+        <div id="ast-intro" class="bg-white border border-line rounded-xl p-8 md:p-10">
+          <p class="text-base text-muted leading-relaxed mb-5">
+            Twenty short statements. For each one, rate how accurately it describes you from 1 to 5. Click your answer to advance — no submit button.
+          </p>
+          <div class="flex items-start gap-2.5 text-sm text-muted bg-line/30 rounded-lg px-4 py-3 mb-8">
+            <svg class="shrink-0 mt-0.5" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M7 4.5v3M7 9v0.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            Takes about 2 minutes. Scores are computed in your browser and discarded when you leave the page.
+          </div>
+          <button id="ast-start-btn" class="bg-accent text-white px-6 py-3 rounded-md font-medium hover:bg-ink transition inline-flex items-center gap-2 text-sm">
+            Start the assessment
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 2.5L9.5 7L5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <!-- Question state -->
+        <div id="ast-question" style="display:none">
+          <div class="flex items-center justify-between mb-2">
+            <span id="ast-q-counter" class="text-xs font-mono text-muted">Question 1 of 20</span>
+          </div>
+          <div class="w-full bg-line/60 rounded-full h-1 mb-6 overflow-hidden">
+            <div id="ast-progress" class="bg-accent h-full rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+          <div class="bg-white border border-line rounded-xl p-8 md:p-10">
+            <p class="text-xs font-mono text-muted-soft uppercase tracking-wider mb-5">How accurately does this describe you?</p>
+            <p id="ast-q-text" class="text-xl md:text-2xl font-semibold text-ink leading-snug mb-8" style="min-height:3rem"></p>
+            <div id="ast-answers" class="flex gap-2 mb-3"></div>
+            <div class="flex justify-between text-xs text-muted">
+              <span>Very inaccurate</span>
+              <span>Very accurate</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results state -->
+        <div id="ast-results" style="display:none">
+          <div class="bg-white border border-line rounded-xl overflow-hidden">
+
+            <div class="bg-accent/5 border-b border-line px-8 py-6">
+              <div id="ast-label" class="inline-flex items-center text-xs font-mono text-accent bg-white border border-accent/20 px-2.5 py-1 rounded-full mb-3"></div>
+              <h3 class="text-xl font-bold text-ink">Your coaching profile</h3>
+              <p class="text-sm text-muted mt-1">How the coach would calibrate to you, based on your Mini-IPIP scores</p>
+            </div>
+
+            <div class="p-8 md:p-10">
+
+              <h4 class="text-xs font-mono text-muted-soft uppercase tracking-wider mb-4">Your Big Five scores</h4>
+              <div id="ast-bars" class="space-y-2.5 mb-3"></div>
+              <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-mono text-muted mt-3 mb-8">
+                <span><span class="text-ink font-medium">O</span> Openness</span>
+                <span><span class="text-ink font-medium">C</span> Conscientiousness</span>
+                <span><span class="text-ink font-medium">E</span> Extraversion</span>
+                <span><span class="text-ink font-medium">A</span> Agreeableness</span>
+                <span><span class="text-ink font-medium">N</span> Neuroticism</span>
+              </div>
+
+              <div class="border-t border-line pt-6">
+                <h4 class="font-semibold text-ink mb-1">How the coach would work with you</h4>
+                <p class="text-sm text-muted mb-5">Specific to your score combination, not a generic read.</p>
+                <ul id="ast-insights" class="space-y-4"></ul>
+              </div>
+
+              <div class="mt-8 pt-6 border-t border-line flex flex-wrap items-center gap-4">
+                <a href="#get" class="bg-accent text-white px-5 py-2.5 rounded-md font-medium hover:bg-ink transition text-sm inline-flex items-center gap-2">
+                  Get the coach
+                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M4.5 2L8.5 6.5L4.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <button id="ast-reset-btn" class="text-sm text-muted hover:text-ink transition font-medium">
+                  Take it again
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
   <!-- Who it's for -->
   <section class="border-t border-line bg-cream-deep">
     <div class="max-w-6xl mx-auto px-6 py-20 md:py-24">
@@ -594,5 +691,210 @@
     </div>
   </footer>
 
+
+<script>
+(function () {
+  var ITEMS = [
+    { text: 'Am the life of the party.',                                  trait: 'E', rev: false },
+    { text: 'Sympathize with others’ feelings.',                    trait: 'A', rev: false },
+    { text: 'Get chores done right away.',                                trait: 'C', rev: false },
+    { text: 'Have frequent mood swings.',                                 trait: 'N', rev: false },
+    { text: 'Have a vivid imagination.',                                  trait: 'O', rev: false },
+    { text: 'Don’t talk a lot.',                                     trait: 'E', rev: true  },
+    { text: 'Am not interested in other people’s problems.',         trait: 'A', rev: true  },
+    { text: 'Often forget to put things back in their proper place.',     trait: 'C', rev: true  },
+    { text: 'Am relaxed most of the time.',                              trait: 'N', rev: true  },
+    { text: 'Am not interested in abstract ideas.',                      trait: 'O', rev: true  },
+    { text: 'Talk to a lot of different people at parties.',             trait: 'E', rev: false },
+    { text: 'Feel others’ emotions.',                               trait: 'A', rev: false },
+    { text: 'Like order.',                                                trait: 'C', rev: false },
+    { text: 'Get upset easily.',                                         trait: 'N', rev: false },
+    { text: 'Have difficulty understanding abstract ideas.',             trait: 'O', rev: true  },
+    { text: 'Keep in the background.',                                   trait: 'E', rev: true  },
+    { text: 'Am not really interested in others.',                       trait: 'A', rev: true  },
+    { text: 'Make a mess of things.',                                    trait: 'C', rev: true  },
+    { text: 'Seldom feel blue.',                                         trait: 'N', rev: true  },
+    { text: 'Do not have a good imagination.',                           trait: 'O', rev: true  },
+  ];
+
+  var answered = false;
+  var currentQ = 0;
+  var answers  = [];
+
+  var elIntro    = document.getElementById('ast-intro');
+  var elQuestion = document.getElementById('ast-question');
+  var elResults  = document.getElementById('ast-results');
+  var elCounter  = document.getElementById('ast-q-counter');
+  var elProgress = document.getElementById('ast-progress');
+  var elQText    = document.getElementById('ast-q-text');
+  var elAnswers  = document.getElementById('ast-answers');
+  var elLabel    = document.getElementById('ast-label');
+  var elBars     = document.getElementById('ast-bars');
+  var elInsights = document.getElementById('ast-insights');
+
+  // Score: sum four keyed scores per trait, divide by 4
+  function calcScores(ans) {
+    var sums = { O: 0, C: 0, E: 0, A: 0, N: 0 };
+    for (var i = 0; i < ITEMS.length; i++) {
+      var keyed = ITEMS[i].rev ? 6 - ans[i] : ans[i];
+      sums[ITEMS[i].trait] += keyed;
+    }
+    var out = {};
+    ['O','C','E','A','N'].forEach(function (t) {
+      out[t] = Math.round((sums[t] / 4) * 10) / 10;
+    });
+    return out;
+  }
+
+  // Build a short descriptor from the 2–3 most extreme traits
+  function getLabel(s) {
+    var map = [
+      { t: 'O', hi: 'idea-rich',  lo: 'practical'  },
+      { t: 'C', hi: 'methodical', lo: 'fluid'       },
+      { t: 'E', hi: 'expressive', lo: 'reflective'  },
+      { t: 'A', hi: 'generous',   lo: 'direct'      },
+      { t: 'N', hi: 'perceptive', lo: 'composed'    },
+    ];
+    var parts = [];
+    map.forEach(function (m) {
+      var dist = 0, label = '';
+      if      (s[m.t] >= 3.5) { dist = s[m.t] - 3; label = m.hi; }
+      else if (s[m.t] <= 2.5) { dist = 3 - s[m.t]; label = m.lo; }
+      if (label) parts.push({ dist: dist, label: label });
+    });
+    parts.sort(function (a, b) { return b.dist - a.dist; });
+    var labels = parts.slice(0, 3).map(function (p) { return p.label; });
+    return labels.length ? labels.join(' · ') : 'balanced';
+  }
+
+  // Generate 3–4 coaching insights prioritised by interaction specificity
+  function getInsights(s) {
+    var pool = [];
+
+    // Trait interactions (most specific)
+    if (s.O > 3.5 && s.C < 2.5)
+      pool.push({ p:10, t:'Your imagination runs well ahead of your follow-through. The coach would lock you in: one claim, one proof point, one CTA — then you can add the next angle.' });
+    if (s.O > 3.5 && s.C > 3.5)
+      pool.push({ p:10, t:'High openness plus high conscientiousness means rich, structured posts. The risk: frameworks so polished they lose the lived-in feel. The coach would push you to ship before perfect.' });
+    if (s.A > 3.5 && s.N > 3.5)
+      pool.push({ p:9, t:'You likely soften claims to stay safe. The coach would push toward respectful firmness — clearer positions with fewer caveats, not bluntness.' });
+    if (s.A < 2.5 && s.N < 2.5)
+      pool.push({ p:9, t:'Bold takes come naturally. The coach would add proof and audience context so your directness reads as expertise, not a drive-by opinion.' });
+    if (s.C > 3.5 && s.N > 3.5)
+      pool.push({ p:9, t:'High preparation plus worry is a recipe for delayed publishing. The coach would use small experiments with narrow success criteria to break the loop.' });
+    if (s.E < 2.5 && s.C > 3.5)
+      pool.push({ p:8, t:'Your strength is planned, deep posts — not constant visibility. The coach would build a consistent rhythm without demanding daily social performance.' });
+    if (s.E > 3.5 && s.N > 3.5)
+      pool.push({ p:8, t:"You're expressive and engaged, but feedback can sting. The coach would encourage posting first — then waiting before rewriting based on early comments." });
+    if (s.O < 2.5 && s.C > 3.5)
+      pool.push({ p:8, t:"Operational field-notes are your natural format. The coach would sharpen your practical authority without pushing toward abstract thought leadership that doesn’t fit." });
+    if (s.O > 3.5 && s.A > 3.5)
+      pool.push({ p:7, t:'You create nuanced, generous posts — but can diffuse your own point trying to be fair to everyone. The coach would push for one memorable claim with enough compassion, not endless balance.' });
+    if (s.E > 3.5 && s.C < 2.5)
+      pool.push({ p:7, t:"You start conversations easily but may struggle to build a coherent body of work. The coach would use simple content pillars and a weekly review to keep things from scattering." });
+
+    // Single-trait fallbacks
+    if (s.O > 3.5)
+      pool.push({ p:5, t:"You’ll find angles others miss. The coach’s job is picking the sharpest one and saving the rest for a different post." });
+    if (s.O < 2.5)
+      pool.push({ p:5, t:"Concrete, practical content is your natural lane. The coach would lean into proven formats and ‘what I did’ posts rather than forcing abstraction." });
+    if (s.C < 2.5)
+      pool.push({ p:4, t:"Shorter reps, visible finish lines, one shippable post at a time. The coach would keep you from building content systems you won’t maintain." });
+    if (s.E < 2.5)
+      pool.push({ p:4, t:"You’ll prefer planned publishing over real-time engagement. The coach would design a visibility system that doesn’t drain you." });
+    if (s.E > 3.5)
+      pool.push({ p:4, t:"Your comfort with public conversation is a real asset. The coach would channel that energy into consistent posting before optimising engagement tactics." });
+    if (s.A > 3.5)
+      pool.push({ p:3, t:"Your warmth makes posts genuinely useful. The coach’s job is making sure that generosity lands as a clear point — not a hedged compromise that commits to nothing." });
+    if (s.A < 2.5)
+      pool.push({ p:3, t:"Directness comes naturally. The coach would add empathy and specificity so sharp takes build trust rather than read as dismissal." });
+    if (s.N > 3.5)
+      pool.push({ p:3, t:"You anticipate objections well — that’s a real content strength. The coach would frame feedback as controllable next actions to keep you from over-editing before you ship." });
+    if (s.N < 2.5)
+      pool.push({ p:3, t:"Calm under public ambiguity is a strength. The coach might occasionally ask you to add more risk-awareness to claims that could read as overconfident." });
+
+    if (!pool.length)
+      pool.push({ p:1, t:"Your scores are balanced across all five traits. The coach would work with you to identify where you want to grow and build a sustainable content practice from there." });
+
+    pool.sort(function (a, b) { return b.p - a.p; });
+    return pool.slice(0, 4).map(function (i) { return i.t; });
+  }
+
+  function showQuestion(idx) {
+    answered = false;
+    elCounter.textContent = 'Question ' + (idx + 1) + ' of ' + ITEMS.length;
+    elProgress.style.width = ((idx / ITEMS.length) * 100) + '%';
+    elQText.textContent = ITEMS[idx].text;
+
+    elAnswers.innerHTML = '';
+    var SCALE = ['Very inaccurate','Moderately inaccurate','Neither accurate nor inaccurate','Moderately accurate','Very accurate'];
+    for (var v = 1; v <= 5; v++) {
+      (function (val) {
+        var btn = document.createElement('button');
+        btn.textContent = val;
+        btn.setAttribute('aria-label', val + ' — ' + SCALE[val - 1]);
+        btn.className = 'flex-1 h-12 border border-line rounded-lg font-semibold text-ink text-lg hover:border-accent hover:bg-accent/5 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/30';
+        btn.addEventListener('click', function () {
+          if (answered) return;
+          answered = true;
+          Array.from(elAnswers.children).forEach(function (b) { b.disabled = true; });
+          btn.classList.add('border-accent', 'bg-accent/10');
+          answers.push(val);
+          currentQ++;
+          setTimeout(function () {
+            if (currentQ < ITEMS.length) {
+              showQuestion(currentQ);
+            } else {
+              elQuestion.style.display = 'none';
+              renderResults(calcScores(answers));
+              elResults.style.display = 'block';
+            }
+          }, 160);
+        });
+        elAnswers.appendChild(btn);
+      })(v);
+    }
+  }
+
+  function renderResults(s) {
+    elLabel.textContent = getLabel(s);
+
+    elBars.innerHTML = ['O','C','E','A','N'].map(function (t) {
+      var pct = Math.round(((s[t] - 1) / 4) * 100);
+      return '<div class="flex items-center gap-3">' +
+        '<span class="text-muted w-8 text-xs font-mono">' + t + '</span>' +
+        '<div class="flex-1 bg-line/60 rounded-full h-1.5 overflow-hidden">' +
+          '<div class="bg-accent h-full rounded-full" style="width:' + pct + '%"></div>' +
+        '</div>' +
+        '<span class="text-muted-soft w-7 text-right text-xs font-mono">' + s[t].toFixed(1) + '</span>' +
+      '</div>';
+    }).join('');
+
+    elInsights.innerHTML = getInsights(s).map(function (text) {
+      return '<li class="flex items-start gap-3">' +
+        '<svg class="shrink-0 mt-1 text-accent" width="13" height="13" viewBox="0 0 13 13" fill="none">' +
+          '<path d="M2 7L5.5 10.5L11 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>' +
+        '<span class="text-ink/85 leading-relaxed" style="font-size:15px">' + text + '</span>' +
+      '</li>';
+    }).join('');
+  }
+
+  document.getElementById('ast-start-btn').addEventListener('click', function () {
+    elIntro.style.display = 'none';
+    elQuestion.style.display = 'block';
+    currentQ = 0;
+    answers  = [];
+    showQuestion(0);
+  });
+
+  document.getElementById('ast-reset-btn').addEventListener('click', function () {
+    elResults.style.display = 'none';
+    elIntro.style.display   = 'block';
+    currentQ = 0;
+    answers  = [];
+  });
+})();
+</script>
 </body>
 </html>
