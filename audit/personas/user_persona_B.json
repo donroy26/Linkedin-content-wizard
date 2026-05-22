@@ -1,0 +1,16 @@
+{
+  "big_five": {
+    "openness": 2.7,
+    "conscientiousness": 4.6,
+    "extraversion": 4.3,
+    "agreeableness": 2.5,
+    "neuroticism": 1.8
+  },
+  "insights_shared": true,
+  "coaching_preferences": [
+    "Give me fast, sharp edits — skip the warmup.",
+    "Challenge my tone if I sound dismissive of the audience."
+  ],
+  "flags": [],
+  "onboarded_at": "2026-05-21T09:00:00-04:00"
+}

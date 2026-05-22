@@ -1,0 +1,7 @@
+# Keep raw build-source notes out of the public repo.
+_source/*.md
+!_source/SOURCES.md
+
+# Local clutter
+.DS_Store
+Thumbs.db

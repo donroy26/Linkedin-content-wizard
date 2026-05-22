@@ -1,0 +1,13 @@
+{
+  "big_five": {
+    "openness": null,
+    "conscientiousness": null,
+    "extraversion": null,
+    "agreeableness": null,
+    "neuroticism": null
+  },
+  "insights_shared": false,
+  "coaching_preferences": [],
+  "flags": [],
+  "onboarded_at": null
+}

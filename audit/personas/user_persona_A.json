@@ -1,0 +1,16 @@
+{
+  "big_five": {
+    "openness": 4.8,
+    "conscientiousness": 2.2,
+    "extraversion": 1.9,
+    "agreeableness": 4.7,
+    "neuroticism": 4.2
+  },
+  "insights_shared": true,
+  "coaching_preferences": [
+    "Push me to ship one clean field note instead of adding more angles late in the draft.",
+    "Nudge me toward firmer claims while preserving a respectful tone."
+  ],
+  "flags": [],
+  "onboarded_at": "2026-05-21T09:00:00-04:00"
+}
