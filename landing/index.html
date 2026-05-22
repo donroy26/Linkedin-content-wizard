@@ -576,14 +576,23 @@
                 <ul id="ast-insights" class="space-y-4"></ul>
               </div>
 
-              <div class="mt-8 pt-6 border-t border-line flex flex-wrap items-center gap-4">
-                <a href="#get" class="bg-accent text-white px-5 py-2.5 rounded-md font-medium hover:bg-ink transition text-sm inline-flex items-center gap-2">
-                  Get the coach
-                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M4.5 2L8.5 6.5L4.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </a>
-                <button id="ast-reset-btn" class="text-sm text-muted hover:text-ink transition font-medium">
-                  Take it again
-                </button>
+              <div class="mt-8 pt-6 border-t border-line">
+                <div class="flex flex-wrap items-center gap-3 mb-4">
+                  <a href="#get" class="bg-accent text-white px-5 py-2.5 rounded-md font-medium hover:bg-ink transition text-sm inline-flex items-center gap-2">
+                    Get the coach
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M4.5 2L8.5 6.5L4.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                  <button id="ast-download-btn" class="border border-line text-ink px-5 py-2.5 rounded-md font-medium hover:border-ink transition text-sm inline-flex items-center gap-2">
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1v7.5M3.5 6l3 3 3-3M1 11.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Download your profile
+                  </button>
+                  <button id="ast-reset-btn" class="text-sm text-muted hover:text-ink transition font-medium">
+                    Take it again
+                  </button>
+                </div>
+                <p class="text-xs text-muted leading-relaxed">
+                  Drop <code class="font-mono bg-line/50 px-1 py-0.5 rounded">user_persona.json</code> into your cloned repo before opening Claude Code — the coach will load your scores and skip straight to coaching.
+                </p>
               </div>
 
             </div>
@@ -717,9 +726,10 @@
     { text: 'Do not have a good imagination.',                           trait: 'O', rev: true  },
   ];
 
-  var answered = false;
-  var currentQ = 0;
-  var answers  = [];
+  var answered   = false;
+  var currentQ   = 0;
+  var answers    = [];
+  var lastScores = null;
 
   var elIntro    = document.getElementById('ast-intro');
   var elQuestion = document.getElementById('ast-question');
@@ -856,7 +866,36 @@
     }
   }
 
+  function downloadProfile(s) {
+    var now = new Date().toISOString();
+    var persona = {
+      big_five: {
+        openness:          s.O,
+        conscientiousness: s.C,
+        extraversion:      s.E,
+        agreeableness:     s.A,
+        neuroticism:       s.N
+      },
+      insights_shared: false,
+      coaching_preferences: [
+        'Scores imported from web assessment on ' + now.slice(0, 10) + '. Coaching preferences and flags not yet collected — gather them in the first session.'
+      ],
+      flags: [],
+      onboarded_at: now
+    };
+    var blob = new Blob([JSON.stringify(persona, null, 2)], { type: 'application/json' });
+    var url  = URL.createObjectURL(blob);
+    var a    = document.createElement('a');
+    a.href     = url;
+    a.download = 'user_persona.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
   function renderResults(s) {
+    lastScores = s;
     elLabel.textContent = getLabel(s);
 
     elBars.innerHTML = ['O','C','E','A','N'].map(function (t) {
@@ -886,6 +925,10 @@
     currentQ = 0;
     answers  = [];
     showQuestion(0);
+  });
+
+  document.getElementById('ast-download-btn').addEventListener('click', function () {
+    if (lastScores) downloadProfile(lastScores);
   });
 
   document.getElementById('ast-reset-btn').addEventListener('click', function () {
