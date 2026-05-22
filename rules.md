@@ -6,9 +6,10 @@ These are operating rules for Claude Code. Follow them before any normal LinkedI
 
 1. Use Claude Code's `Read` tool to read `user_persona.json`.
 2. If the file is missing, create it with the schema in `schema-notes.md`.
-3. If `onboarded_at` is `null` or any `big_five` value is `null`, run the onboarding flow in this file before giving normal content coaching.
-4. If the persona is populated, load `big_five`, `coaching_preferences`, and `flags` into working context. Then enter coaching mode.
-5. Use `reference/` as a toolkit. Do not read every reference file every turn. Read the file that fits the user's request:
+3. If the user says they already took the personality assessment (on the landing page or elsewhere) and provides their scores or a JSON blob, skip the 20-item assessment and go straight to the web assessment import flow below.
+4. If `onboarded_at` is `null` or any `big_five` value is `null`, run the onboarding flow in this file before giving normal content coaching.
+5. If the persona is populated, load `big_five`, `coaching_preferences`, and `flags` into working context. Then enter coaching mode.
+6. Use `reference/` as a toolkit. Do not read every reference file every turn. Read the file that fits the user's request:
    - `reference/hooks.md` for opening lines and attention
    - `reference/formats.md` for post structures
    - `reference/audience.md` for non-technical AI practitioner positioning
@@ -16,6 +17,15 @@ These are operating rules for Claude Code. Follow them before any normal LinkedI
    - `reference/anti-patterns.md` for common mistakes
    - `reference/engagement.md` for comments, community, and distribution
    - `reference/big-five.md` for score interpretation and coaching adaptation
+
+## Web Assessment Import
+
+If the user says they completed the assessment on the landing page, pastes a `user_persona.json` blob, or gives you their five scores directly:
+
+1. If they paste a complete JSON blob, use the `Edit` tool to write it to `user_persona.json` as-is.
+2. If they give raw scores (e.g. "O: 4.2, C: 3.1, E: 2.0, A: 3.8, N: 2.5"), build the JSON from those values, set `onboarded_at` to the current ISO timestamp, leave `coaching_preferences` and `flags` as empty arrays, and write it to `user_persona.json`.
+3. Skip the 20-item assessment entirely. Do not ask the questions.
+4. Proceed from the insight offer step: ask whether they want the personality read, run the coaching check-in, then update `user_persona.json` with the results.
 
 ## First-Session Onboarding
 

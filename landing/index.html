@@ -670,10 +670,25 @@
           A public repo. Clone it. Open it. Start a session.
         </h2>
         <div class="prose-don text-lg text-ink/85">
-          <p>It's a public GitHub repo. Clone it, open the folder in Claude Code, and start a session. The onboarding runs on its own. After that, it's yours.</p>
+          <p>It's a public GitHub repo. Clone it, open the folder in Claude Code, and start a session.</p>
 
-          <p>If you want to see what the coach looks like before you try it, the demo above and the audit transcripts give you a complete picture. If you want to read the rules first, every file in the repo is plain markdown. Open it, read it, change it if you want to.</p>
+          <p>If you took the assessment above, you have two ways to skip the 20 questions when you first open the coach:</p>
         </div>
+
+        <div class="mt-8 grid sm:grid-cols-2 gap-4 max-w-2xl">
+          <div class="bg-white border border-line rounded-xl p-5">
+            <p class="font-mono text-xs text-accent uppercase tracking-wider mb-2">Option 1</p>
+            <p class="font-semibold text-ink mb-2">Drop the file in</p>
+            <p class="text-muted text-sm leading-relaxed">Download your profile from the assessment results, then drop <code class="font-mono text-xs bg-line/50 px-1 py-0.5 rounded">user_persona.json</code> into the cloned repo folder before opening Claude Code. The coach reads it on startup and goes straight to coaching.</p>
+          </div>
+          <div class="bg-white border border-line rounded-xl p-5">
+            <p class="font-mono text-xs text-accent uppercase tracking-wider mb-2">Option 2</p>
+            <p class="font-semibold text-ink mb-2">Tell the agent</p>
+            <p class="text-muted text-sm leading-relaxed">Clone the repo, open Claude Code, and say you already took the assessment. Paste your scores or the downloaded JSON and the coach will write the file for you and skip straight to the coaching check-in.</p>
+          </div>
+        </div>
+
+        <p class="mt-8 text-lg text-muted leading-relaxed max-w-reading">If you want to read the rules first, every file in the repo is plain markdown. Open it, read it, change it if you want to.</p>
 
         <div class="mt-10 flex flex-wrap gap-4">
           <a href="https://github.com/donroy26/Linkedin-content-wizard" class="bg-accent text-white px-6 py-3.5 rounded-md font-medium hover:bg-ink transition inline-flex items-center gap-2">
@@ -783,23 +798,23 @@
 
     // Trait interactions (most specific)
     if (s.O > 3.5 && s.C < 2.5)
-      pool.push({ p:10, t:'Your imagination runs well ahead of your follow-through. The coach would lock you in: one claim, one proof point, one CTA — then you can add the next angle.' });
+      pool.push({ p:10, t:'Your imagination runs well ahead of your follow-through. The coach would lock you in: one claim, one proof point, one CTA, then you can add the next angle.' });
     if (s.O > 3.5 && s.C > 3.5)
       pool.push({ p:10, t:'High openness plus high conscientiousness means rich, structured posts. The risk: frameworks so polished they lose the lived-in feel. The coach would push you to ship before perfect.' });
     if (s.A > 3.5 && s.N > 3.5)
-      pool.push({ p:9, t:'You likely soften claims to stay safe. The coach would push toward respectful firmness — clearer positions with fewer caveats, not bluntness.' });
+      pool.push({ p:9, t:'You likely soften claims to stay safe. The coach would push toward respectful firmness: clearer positions with fewer caveats, not bluntness.' });
     if (s.A < 2.5 && s.N < 2.5)
       pool.push({ p:9, t:'Bold takes come naturally. The coach would add proof and audience context so your directness reads as expertise, not a drive-by opinion.' });
     if (s.C > 3.5 && s.N > 3.5)
       pool.push({ p:9, t:'High preparation plus worry is a recipe for delayed publishing. The coach would use small experiments with narrow success criteria to break the loop.' });
     if (s.E < 2.5 && s.C > 3.5)
-      pool.push({ p:8, t:'Your strength is planned, deep posts — not constant visibility. The coach would build a consistent rhythm without demanding daily social performance.' });
+      pool.push({ p:8, t:'Your strength is planned, deep posts, not constant visibility. The coach would build a consistent rhythm without demanding daily social performance.' });
     if (s.E > 3.5 && s.N > 3.5)
-      pool.push({ p:8, t:"You're expressive and engaged, but feedback can sting. The coach would encourage posting first — then waiting before rewriting based on early comments." });
+      pool.push({ p:8, t:"You’re expressive and engaged, but feedback can sting. The coach would encourage posting first, then waiting before rewriting based on early comments." });
     if (s.O < 2.5 && s.C > 3.5)
       pool.push({ p:8, t:"Operational field-notes are your natural format. The coach would sharpen your practical authority without pushing toward abstract thought leadership that doesn’t fit." });
     if (s.O > 3.5 && s.A > 3.5)
-      pool.push({ p:7, t:'You create nuanced, generous posts — but can diffuse your own point trying to be fair to everyone. The coach would push for one memorable claim with enough compassion, not endless balance.' });
+      pool.push({ p:7, t:'You create nuanced, generous posts but can diffuse your own point trying to be fair to everyone. The coach would push for one memorable claim with enough compassion, not endless balance.' });
     if (s.E > 3.5 && s.C < 2.5)
       pool.push({ p:7, t:"You start conversations easily but may struggle to build a coherent body of work. The coach would use simple content pillars and a weekly review to keep things from scattering." });
 
@@ -815,11 +830,11 @@
     if (s.E > 3.5)
       pool.push({ p:4, t:"Your comfort with public conversation is a real asset. The coach would channel that energy into consistent posting before optimising engagement tactics." });
     if (s.A > 3.5)
-      pool.push({ p:3, t:"Your warmth makes posts genuinely useful. The coach’s job is making sure that generosity lands as a clear point — not a hedged compromise that commits to nothing." });
+      pool.push({ p:3, t:"Your warmth makes posts genuinely useful. The coach’s job is making sure that generosity lands as a clear point, not a hedged compromise that commits to nothing." });
     if (s.A < 2.5)
       pool.push({ p:3, t:"Directness comes naturally. The coach would add empathy and specificity so sharp takes build trust rather than read as dismissal." });
     if (s.N > 3.5)
-      pool.push({ p:3, t:"You anticipate objections well — that’s a real content strength. The coach would frame feedback as controllable next actions to keep you from over-editing before you ship." });
+      pool.push({ p:3, t:"You anticipate objections well. That is a real content strength. The coach would frame feedback as controllable next actions to keep you from over-editing before you ship." });
     if (s.N < 2.5)
       pool.push({ p:3, t:"Calm under public ambiguity is a strength. The coach might occasionally ask you to add more risk-awareness to claims that could read as overconfident." });
 
@@ -842,7 +857,7 @@
       (function (val) {
         var btn = document.createElement('button');
         btn.textContent = val;
-        btn.setAttribute('aria-label', val + ' — ' + SCALE[val - 1]);
+        btn.setAttribute('aria-label', val + ': ' + SCALE[val - 1]);
         btn.className = 'flex-1 h-12 border border-line rounded-lg font-semibold text-ink text-lg hover:border-accent hover:bg-accent/5 transition-colors cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/30';
         btn.addEventListener('click', function () {
           if (answered) return;
